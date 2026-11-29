@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.CartDash" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/cd_background</item>
+        <item name="android:statusBarColor">@color/cd_background</item>
+        <item name="android:navigationBarColor">@color/cd_background</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+    </style>
+    <color name="cd_background">#FF07090D</color>
+    <color name="cd_accent">#FF39C6FF</color>
+</resources>

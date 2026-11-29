@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- WLED serves plain HTTP on a user-configurable LAN address, so cleartext must be allowed.
+     The app makes no internet requests. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- USB serial chips used by common GPS receivers and battery monitors. Matching devices
+     trigger the "Open CartDash when this device is connected?" dialog; tick "Use by default"
+     once and permission is remembered. Decimal values. -->
+<resources>
+    <!-- u-blox (VK-162, VK-172, GT-U7, BN-xxx USB) -->
+    <usb-device vendor-id="5446" />
+    <!-- Prolific PL2303 (BU-353S4, many pucks) -->
+    <usb-device vendor-id="1659" />
+    <!-- Silicon Labs CP210x -->
+    <usb-device vendor-id="4292" />
+    <!-- WCH CH340 / CH341 / CH9102 -->
+    <usb-device vendor-id="6790" />
+    <!-- FTDI (Victron VE.Direct-USB, many modules) -->
+    <usb-device vendor-id="1027" />
+    <!-- Espressif native USB (ESP32-S2/S3/C3 battery monitor) -->
+    <usb-device vendor-id="12346" />
+    <!-- Generic CDC-ACM serial devices -->
+    <usb-device class="2" />
+</resources>
