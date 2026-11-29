@@ -109,6 +109,10 @@ data class AppSettings(
     val kioskMode: Boolean = true,
     val keepScreenOn: Boolean = true,
     val animations: Boolean = true,
+    // CarPlay (USB dongle companion app)
+    val carPlayPackage: String = "",
+    val carPlayLabel: String = "",
+    val showCarPlayButton: Boolean = true,
 ) {
     fun zone(id: ZoneId): ZoneConfig = zones.firstOrNull { it.id == id } ?: ZoneConfig(id)
     fun zonesIn(group: ZoneGroup): List<ZoneConfig> = ZoneId.entries.filter { it.group == group }.map { zone(it) }
@@ -129,6 +133,7 @@ data class AppSettings(
         put("iOff", currentOffset.toDouble()); put("iInv", invertCurrent); put("lowSoc", lowSocWarning)
         put("scrBri", screenBrightness.toDouble()); put("theme", themeMode.name); put("autoStart", autoStart)
         put("kiosk", kioskMode); put("keepOn", keepScreenOn); put("anim", animations)
+        put("cpPkg", carPlayPackage); put("cpLabel", carPlayLabel); put("cpShow", showCarPlayButton)
     }.toString()
 
     companion object {
@@ -181,6 +186,9 @@ data class AppSettings(
                     kioskMode = o.optBoolean("kiosk", d.kioskMode),
                     keepScreenOn = o.optBoolean("keepOn", d.keepScreenOn),
                     animations = o.optBoolean("anim", d.animations),
+                    carPlayPackage = o.optString("cpPkg", ""),
+                    carPlayLabel = o.optString("cpLabel", ""),
+                    showCarPlayButton = o.optBoolean("cpShow", true),
                 )
             } catch (e: Exception) {
                 AppSettings()

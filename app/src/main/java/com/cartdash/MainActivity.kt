@@ -34,7 +34,7 @@ class MainActivity : ComponentActivity() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 container.store.settings
-                    .map { Triple(it.kioskMode, it.keepScreenOn, it.screenBrightness) }
+                    .map { listOf(it.kioskMode, it.keepScreenOn, it.screenBrightness, it.carPlayPackage) }
                     .distinctUntilChanged()
                     .collect { applyWindowSettings(container.store.settings.value) }
             }
@@ -86,7 +86,9 @@ class MainActivity : ComponentActivity() {
     private fun tryStartLockTask() {
         val dpm = getSystemService(Context.DEVICE_POLICY_SERVICE) as? DevicePolicyManager ?: return
         if (dpm.isDeviceOwnerApp(packageName)) {
-            runCatching { dpm.setLockTaskPackages(AdminReceiver.component(this), arrayOf(packageName)) }
+            // The CarPlay app must be allowed too, or lock-task mode would block opening it.
+            val allowed = listOf(packageName, container.store.settings.value.carPlayPackage).filter { it.isNotBlank() }
+            runCatching { dpm.setLockTaskPackages(AdminReceiver.component(this), allowed.toTypedArray()) }
         }
         if (dpm.isLockTaskPermitted(packageName)) {
             runCatching { startLockTask() }

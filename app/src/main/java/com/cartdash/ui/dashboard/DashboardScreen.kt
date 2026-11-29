@@ -98,11 +98,14 @@ fun DashboardScreen(container: AppContainer, onOpenSettings: () -> Unit) {
     val battery by container.battery.state.collectAsStateWithLifecycle()
     val roofOverride by container.lighting.roofOverrideActive.collectAsStateWithLifecycle()
     var fineTuneZones by remember { mutableStateOf<List<ZoneId>?>(null) }
+    val scope = rememberCoroutineScope()
 
     BoxWithConstraints(Modifier.fillMaxSize().padding(16.dp)) {
         val compact = maxWidth < 1000.dp
         Column(Modifier.fillMaxSize()) {
-            TopBar(settings, snap, gps, onOpenSettings, onReconnect = { container.wled.reconnect() })
+            TopBar(settings, snap, gps, onOpenSettings, onReconnect = { container.wled.reconnect() }, onCarPlayChosen = { app ->
+                scope.launch { container.store.updateSettings { it.copy(carPlayPackage = app.packageName, carPlayLabel = app.label) } }
+            })
             Spacer(Modifier.height(12.dp))
             Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 // Left: instruments
@@ -135,7 +138,10 @@ fun DashboardScreen(container: AppContainer, onOpenSettings: () -> Unit) {
 // ------------------------------------------------------------------ top bar
 
 @Composable
-private fun TopBar(settings: AppSettings, snap: WledSnapshot, gps: GpsState, onOpenSettings: () -> Unit, onReconnect: () -> Unit) {
+private fun TopBar(
+    settings: AppSettings, snap: WledSnapshot, gps: GpsState, onOpenSettings: () -> Unit, onReconnect: () -> Unit,
+    onCarPlayChosen: (com.cartdash.core.LaunchableApp) -> Unit,
+) {
     val c = Dash.colors
     var now by remember { mutableStateOf(Date()) }
     LaunchedEffect(Unit) { while (true) { now = Date(); delay(10_000) } }
@@ -174,6 +180,10 @@ private fun TopBar(settings: AppSettings, snap: WledSnapshot, gps: GpsState, onO
         }
         StatusPill(gpsText, gpsColor, gps.link == GpsLink.CONNECTED && !gps.speedAvailable)
         Spacer(Modifier.width(10.dp))
+        if (settings.showCarPlayButton) {
+            CarPlayButton(settings.carPlayPackage, settings.carPlayLabel, onCarPlayChosen)
+            Spacer(Modifier.width(10.dp))
+        }
         IconButton(onClick = onOpenSettings, modifier = Modifier.size(52.dp).clip(CircleShape).background(c.surfaceHigh)) {
             Icon(Icons.Filled.Settings, "Settings", tint = c.text, modifier = Modifier.size(28.dp))
         }

@@ -432,6 +432,32 @@ private fun DisplayTab(s: AppSettings, update: Updater) {
         SwitchRow("Animations", "Animated scene previews and transitions", s.animations) { v -> update { it.copy(animations = v) } }
     }
     DashCard(Modifier.fillMaxWidth()) {
+        SectionLabel("Apple CarPlay")
+        var picking by remember { mutableStateOf(false) }
+        val installed = com.cartdash.core.AppLauncher.isInstalled(context, s.carPlayPackage)
+        Text("CarPlay on this screen uses a USB CarPlay dongle made for Android head units (for example Carlinkit CPC200-CCPA) " +
+            "and its companion app (AutoKit). Plug the dongle into the screen, install its app, then choose it here. " +
+            "The CarPlay button on the dashboard opens it; press Home to come back.",
+            color = c.textDim, style = MaterialTheme.typography.bodyMedium)
+        SettingRow(
+            "CarPlay app",
+            when {
+                s.carPlayPackage.isBlank() -> "Not chosen"
+                installed -> "${s.carPlayLabel.ifBlank { s.carPlayPackage }} (${s.carPlayPackage})"
+                else -> "${s.carPlayLabel.ifBlank { s.carPlayPackage }} — not installed"
+            },
+        ) {
+            OutlinedButton(onClick = { picking = true }) { Text("Choose…") }
+        }
+        SwitchRow("Show CarPlay button on dashboard", null, s.showCarPlayButton) { v -> update { it.copy(showCarPlayButton = v) } }
+        if (picking) {
+            com.cartdash.ui.dashboard.CarPlayPickerDialog(s.carPlayPackage, onDismiss = { picking = false }, onPick = { app ->
+                picking = false
+                update { it.copy(carPlayPackage = app.packageName, carPlayLabel = app.label) }
+            })
+        }
+    }
+    DashCard(Modifier.fillMaxWidth()) {
         SectionLabel("Startup & kiosk")
         SwitchRow("Launch on boot", "Start the dashboard when the screen powers up", s.autoStart) { v -> update { it.copy(autoStart = v) } }
         SwitchRow("Kiosk mode", "Hide Android's status and navigation bars; Back stays on the dashboard", s.kioskMode) { v -> update { it.copy(kioskMode = v) } }

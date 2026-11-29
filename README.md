@@ -191,6 +191,17 @@ Two formats are implemented. Choose one under **Settings → Battery → Monitor
 - **Range** = usable Ah down to a 20% floor (10% for lithium) × the recent average mph ÷ the recent average amps. It shows "learning" until there is driving data.
 - **Low-battery warning** below the configurable SOC (50% default, which protects lead-acid life).
 
+## 7b. Apple CarPlay
+
+Apple only licenses CarPlay to certified head units, so no Android app can receive CarPlay by itself. On Android screens like the HIGOLEPC, CarPlay comes from a **USB CarPlay dongle made for Android head units** (for example the Carlinkit CPC200-CCPA) plus its companion app (**AutoKit**). CartDash works with this setup:
+
+1. Install the dongle's companion app on the screen, then plug in the dongle and pair your iPhone using that app.
+2. In CartDash, go to **Settings → Display → Apple CarPlay → Choose…** and pick that app. Likely CarPlay apps are listed first.
+3. The **CarPlay** button in the dashboard's top bar opens it. Press **Home** to come back; CartDash must be the Home app for this.
+4. In full kiosk lock (device owner), CartDash automatically allows the chosen CarPlay app, so lock-task mode doesn't block it.
+
+CarPlay runs full-screen in the dongle's app. It can't appear inside a CartDash card, because the dongle app owns the video stream.
+
 ## 8. Testing
 
 1. **Demo mode** (**Settings → Demo mode**): simulated WLED (6 segments, full effect list), GPS and battery. Every simulated card is labelled. Use it to try the UI anywhere.
